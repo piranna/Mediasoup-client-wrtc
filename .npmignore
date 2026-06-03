@@ -4,3 +4,4 @@ test/
 *.tgz
 *.ts*
 tsconfig.json
+!*.d.ts*
