@@ -1,4 +1,31 @@
-import type * as Mediasoup from 'mediasoup';
+type Mediasoup = {
+  createWorker: (options: {
+    logLevel: 'debug' | 'warn' | 'error';
+    rtcMinPort: number;
+    rtcMaxPort: number;
+  }) => Promise<MediasoupWorker>;
+}
+
+type MediasoupWorker = {
+  createRouter: (
+    options: { mediaCodecs?: typeof DEFAULT_AUDIO_MEDIA_CODECS }
+  ) => Promise<MediasoupRouter>;
+}
+
+type MediasoupRouter = {
+  createWebRtcTransport: (options: {
+    listenInfos: Array<{
+      protocol: 'udp' | 'tcp';
+      ip: string;
+      announcedAddress: string;
+    }>;
+    preferUdp: boolean;
+  }) => Promise<MediasoupTransport>;
+}
+
+type MediasoupTransport = {
+  on: (event: string, handler: Function) => MediasoupTransport;
+}
 
 
 const DEFAULT_AUDIO_MEDIA_CODECS = [
@@ -24,7 +51,7 @@ type CreateLocalMediasoupServerOptions = {
 
 
 export async function createLocalMediasoupServer(
-  mediasoup: typeof Mediasoup,
+  mediasoup: Mediasoup,
   {
     mediaCodecs = DEFAULT_AUDIO_MEDIA_CODECS,
     rtcMinPort = 40000,

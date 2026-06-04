@@ -30,13 +30,14 @@
     "test": "node --experimental-test-coverage --test-coverage-include='src/**/*.ts' --test test/*.test.ts"
   },
   "dependencies": {
-    "mediasoup-client": "^3.20.0"
+    "mediasoup-client": "^3.20.0",
+    "sdp-transform": "^3.0.0"
   },
   "devDependencies": {
     "@roamhq/wrtc": "^0.10.0",
     "@types/node": "^25.9.1",
     "@types/sdp-transform": "^2.15.0",
-    "mediasoup": "^3.20.1",
+    "mediasoup": "^3.20.2",
     "typescript": "^6.0.3"
   }
 }
